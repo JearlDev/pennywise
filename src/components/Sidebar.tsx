@@ -1,4 +1,8 @@
 import { NavLink } from "react-router-dom";
+import { FaHome } from "react-icons/fa";
+import { FaMoneyCheck } from "react-icons/fa";
+import { GrTransaction } from "react-icons/gr";
+import { IoSettings } from "react-icons/io5";
 
 type NavLinkProps = {
   isActive: boolean;
@@ -7,29 +11,28 @@ type NavLinkProps = {
 export default function Navbar() {
   const linkClass = ({ isActive }: NavLinkProps): string =>
     isActive
-      ? `text-white bg-black hover:bg-gray-900 hover:text-white rounded-md px-3 py-2`
-      : `text-white hover:bg-gray-900 hover:text-white rounded-md px-3 py-2`;
+      ? `flex gap-3 items-center text-heading font-medium uppercase bg-accent/20 border-l-2 transition-colors border-accent px-4 md:px-7 py-4`
+      : `flex gap-3 items-center text-heading font-medium uppercase border-l-2 border-transparent transition-colors hover:text-heading/80 px-4 md:px-7 py-4`;
 
   return (
-    <nav className="bg-indigo-700 border-b border-indigo-500">
-      <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
-        <div className="flex h-20 items-center justify-between">
-          <div className="flex flex-1 items-center justify-center md:items-stretch md:justify-start">
-            <div className="md:ml-auto">
-              <div className="flex space-x-2">
-                <NavLink to="/" className={linkClass}>
-                  Dashboard
-                </NavLink>
-                <NavLink to="/jobs" className={linkClass}>
-                  Jobs
-                </NavLink>
-                <NavLink to="/add-job" className={linkClass}>
-                  Add Job
-                </NavLink>
-              </div>
-            </div>
-          </div>
-        </div>
+    <nav className="bg-primary h-full md:w-60 border-r border-secondary">
+      <div className="flex flex-col">
+        <NavLink to="/" className={linkClass}>
+          <FaHome className="text-2xl" />{" "}
+          <span className="hidden md:inline text-sm">Dashboard</span>
+        </NavLink>
+        <NavLink to="/transactions" className={linkClass}>
+          <GrTransaction className="text-2xl" />{" "}
+          <span className="hidden md:inline text-sm">Transactions</span>
+        </NavLink>
+        <NavLink to="/budgets" className={linkClass}>
+          <FaMoneyCheck className="text-2xl" />{" "}
+          <span className="hidden md:inline text-sm">Budgets</span>
+        </NavLink>
+        <NavLink to="/settings" className={linkClass}>
+          <IoSettings className="text-2xl" />{" "}
+          <span className="hidden md:inline text-sm">Settings</span>
+        </NavLink>
       </div>
     </nav>
   );

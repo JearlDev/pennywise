@@ -1,11 +1,37 @@
+/* TODO: update to self hosted fonts */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
+
 @import "tailwindcss";
 
 @theme {
-  --font-primary: "Montserrat", "Arial", "Helvetica", "sans-serif";
+  --font-primary: "DM Sans", "Arial", "Helvetica", "sans-serif";
   --font-secondary: "Open Sans", "Arial", "Helvetica", "sans-serif";
-  --color-primary: #4b535d;
-  --color-secondary: #747d88;
-  --color-accent: #c0d848;
+  --color-primary: rgba(var(--primary-color));
+  --color-secondary: rgba(var(--secondary-color));
+  --color-tertiary: rgba(var(--tertiary-color));
+  --color-accent: rgba(var(--accent-color));
+  --color-heading: rgba(var(--heading-color));
+  --color-body: rgba(var(--body-color));
+}
+
+:root {
+  --primary-color: 15, 15, 15;
+  --secondary-color: 47, 47, 47;
+  --tertiary-color: 76, 76, 76;
+  --accent-color: 133, 0, 255;
+  --heading-color: 255, 255, 255;
+  --body-color: 233, 233, 233;
+  color-scheme: dark;
+}
+
+:root.light {
+  --primary-color: 255, 255, 255;
+  --secondary-color: 233, 233, 233;
+  --tertiary-color: 210, 210, 210;
+  --accent-color: 133, 0, 255;
+  --heading-color: 15, 15, 15;
+  --body-color: 47, 47, 47;
+  color-scheme: light;
 }
 
 /* spacing */
@@ -14,8 +40,24 @@
 }
 
 /* typography */
+
+/* Universal vertical spacing */
+.content > * + * {
+  @apply mt-4;
+}
+
+/* Tighter spacing after headings */
+.content > :is(h1, h2, h3, h4, h5, h6) + * {
+  @apply mt-2;
+}
+
+/* More spacing before headings */
+.content > * + :is(h1, h2, h3, h4, h5, h6) {
+  @apply mt-8;
+}
+
 body {
-  @apply font-secondary leading-normal text-secondary;
+  @apply font-secondary text-base leading-normal text-body font-light;
 }
 
 h1,
@@ -30,16 +72,16 @@ h5,
 .h5,
 h6,
 .h6 {
-  @apply font-primary font-semibold uppercase text-primary;
+  @apply font-primary text-heading font-light;
 }
 
 h1,
 .h1 {
-  @apply text-4xl lg:text-7xl leading-[1.2] lg:leading-none tracking-tight;
+  @apply text-4xl lg:text-7xl leading-[1.2] lg:leading-none;
 }
 h2,
 .h2 {
-  @apply text-3xl lg:text-5xl leading-[1.2] tracking-tight;
+  @apply text-3xl lg:text-5xl leading-[1.2];
 }
 h3,
 .h3 {
@@ -58,31 +100,11 @@ h6,
   @apply lg:text-lg leading-[1.4];
 }
 
-p,
-ul:not(header ul, footer ul) {
-  @apply pt-4;
-}
-
 ul:not(header ul) {
   @apply list-disc list-inside;
 }
 ol {
   @apply list-decimal list-inside;
-}
-
-h1 + p,
-h2 + p,
-h3 + p,
-h4 + p,
-h5 + p,
-h6 + p,
-.h1 + p,
-.h2 + p,
-.h3 + p,
-.h4 + p,
-.h5 + p,
-.h6 + p {
-  @apply pt-2 lg:pt-3;
 }
 
 a:not(a.btn, nav a, a.clickable-card) {
@@ -94,14 +116,14 @@ a:hover:not(a.btn, nav a, a.clickable-card) {
 
 /* buttons */
 .btn {
-  @apply inline-block font-primary font-semibold uppercase tracking-wider text-center no-underline transition-all duration-300 ease-in-out;
+  @apply inline-block font-primary uppercase text-sm font-medium text-center no-underline transition-all duration-300 ease-out;
 }
 .btn-primary {
-  @apply bg-accent text-white px-6 py-3 rounded-full hover:bg-secondary;
+  @apply bg-accent text-white px-6 py-3 rounded-full hover:bg-gray-600;
 }
 .btn-secondary {
-  @apply bg-secondary text-white px-6 py-3 rounded-full hover:bg-primary;
+  @apply bg-gray-500 text-white px-6 py-3 rounded-full hover:bg-gray-600;
 }
 .btn-tertiary {
-  @apply bg-transparent text-secondary px-6 py-3 rounded-full hover:text-secondary/80;
+  @apply bg-transparent text-heading px-6 py-3 rounded-full hover:text-heading/80;
 }
