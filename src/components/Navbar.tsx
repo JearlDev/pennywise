@@ -9,8 +9,8 @@ export default function Navbar() {
           <div className="flex flex-1 items-center justify-between md:items-stretch md:justify-start">
             {/* <!-- Logo --> */}
             <NavLink to="/" className="flex shrink-0 items-center mr-4">
-              <span className="text-heading uppercase tracking-wider text-xl md:text-2xl font-bold">
-                pennywise
+              <span className="font-tertiary text-heading text-2xl md:text-3xl font-bold">
+                penny<span className="text-accentalt">wise</span>
               </span>
             </NavLink>
             <div className="md:ml-auto">

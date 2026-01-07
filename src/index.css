@@ -1,15 +1,16 @@
 /* TODO: update to self hosted fonts */
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Questrial&display=swap");
 
 @import "tailwindcss";
 
 @theme {
-  --font-primary: "DM Sans", "Arial", "Helvetica", "sans-serif";
+  --font-primary: "Questrial", "Arial", "Helvetica", "sans-serif";
   --font-secondary: "Open Sans", "Arial", "Helvetica", "sans-serif";
   --color-primary: rgba(var(--primary-color));
   --color-secondary: rgba(var(--secondary-color));
   --color-tertiary: rgba(var(--tertiary-color));
   --color-accent: rgba(var(--accent-color));
+  --color-accentalt: rgba(var(--accent-alt-color));
   --color-heading: rgba(var(--heading-color));
   --color-body: rgba(var(--body-color));
 }
@@ -19,6 +20,7 @@
   --secondary-color: 47, 47, 47;
   --tertiary-color: 76, 76, 76;
   --accent-color: 133, 0, 255;
+  --accent-alt-color: 222, 185, 255;
   --heading-color: 255, 255, 255;
   --body-color: 233, 233, 233;
   color-scheme: dark;
@@ -29,6 +31,7 @@
   --secondary-color: 233, 233, 233;
   --tertiary-color: 210, 210, 210;
   --accent-color: 133, 0, 255;
+  --accent-alt-color: 121, 86, 152;
   --heading-color: 15, 15, 15;
   --body-color: 47, 47, 47;
   color-scheme: light;
@@ -72,7 +75,7 @@ h5,
 .h5,
 h6,
 .h6 {
-  @apply font-primary text-heading font-light;
+  @apply font-primary text-heading;
 }
 
 h1,

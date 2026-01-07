@@ -11,8 +11,8 @@ type NavLinkProps = {
 export default function Navbar() {
   const linkClass = ({ isActive }: NavLinkProps): string =>
     isActive
-      ? `flex gap-3 items-center text-heading font-medium uppercase bg-accent/20 border-l-2 transition-colors border-accent px-4 md:px-7 py-4`
-      : `flex gap-3 items-center text-heading font-medium uppercase border-l-2 border-transparent transition-colors hover:text-heading/80 px-4 md:px-7 py-4`;
+      ? `flex gap-3 items-center text-heading font-primary uppercase bg-accent/20 border-l-2 transition-colors border-accent px-4 md:px-7 py-4`
+      : `flex gap-3 items-center text-heading font-primary uppercase border-l-2 border-transparent transition-colors hover:text-heading/80 px-4 md:px-7 py-4`;
 
   return (
     <nav className="bg-primary h-full md:w-60 border-r border-secondary">
