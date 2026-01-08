@@ -75,7 +75,7 @@ h5,
 .h5,
 h6,
 .h6 {
-  @apply font-primary text-heading;
+  @apply font-primary text-heading font-normal;
 }
 
 h1,
